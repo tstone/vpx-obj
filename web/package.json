@@ -1,0 +1,15 @@
+{
+  "name": "vpx-obj-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vpx-obj-core": "^0.1.0"
+  }
+}

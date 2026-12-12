@@ -1,0 +1,34 @@
+{
+  "name": "vpx-obj-core",
+  "version": "0.1.0",
+  "description": "Convert STL and 3MF models to OBJ files for Visual Pinball X primitives",
+  "keywords": [
+    "vpx",
+    "visual-pinball",
+    "pinball",
+    "stl",
+    "3mf",
+    "obj",
+    "mesh",
+    "decimation"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  }
+}

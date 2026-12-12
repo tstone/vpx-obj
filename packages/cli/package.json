@@ -1,0 +1,20 @@
+{
+  "name": "vpx-obj",
+  "version": "0.1.0",
+  "description": "Command line tool to convert STL and 3MF models to OBJ files for Visual Pinball X primitives",
+  "keywords": ["vpx", "visual-pinball", "pinball", "stl", "3mf", "obj", "cli"],
+  "type": "module",
+  "bin": {
+    "vpx-obj": "dist/cli.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "dependencies": {
+    "vpx-obj-core": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

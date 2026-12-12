@@ -1,0 +1,25 @@
+{
+  "name": "vpx-obj-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w vpx-obj-core && npm run build -w vpx-obj && npm run build -w vpx-obj-web",
+    "test": "npm test -w vpx-obj-core",
+    "dev": "npm run dev -w vpx-obj-web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

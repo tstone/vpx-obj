@@ -1,0 +1,408 @@
+:root {
+  --bg: #0f1216;
+  --panel: #181c22;
+  --line: #2a3038;
+  --text: #e6e8eb;
+  --muted: #8d96a3;
+  --accent: #f0a63a;
+  --accent-text: #1a1206;
+  --error: #ff7b6b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 0;
+}
+
+aside {
+  padding: 18px 20px 0;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 26px 16px;
+  border: 2px dashed #3a424d;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  overflow-wrap: anywhere;
+}
+
+.drop:hover,
+.drop.over {
+  border-color: var(--accent);
+  background: rgba(240, 166, 58, 0.06);
+}
+
+.drop.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.drop span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.parts-tools {
+  display: flex;
+  gap: 12px;
+  margin: -4px 0 6px;
+}
+
+.parts-tools[hidden],
+.parts-filter[hidden] {
+  display: none;
+}
+
+.parts-filter {
+  width: 100%;
+  margin-bottom: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid #353c46;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.parts-empty {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.hint {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+#parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+#parts li + li {
+  border-top: 1px solid var(--line);
+}
+
+#parts li[hidden] {
+  display: none;
+}
+
+#parts li.hot {
+  background: rgba(240, 166, 58, 0.14);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+#parts label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+#parts input {
+  grid-row: span 2;
+  align-self: center;
+  accent-color: var(--accent);
+}
+
+.part-name {
+  overflow-wrap: anywhere;
+}
+
+#parts small {
+  color: var(--muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.field > span {
+  font-weight: 500;
+}
+
+.field small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row > input {
+  flex: 1;
+  min-width: 0;
+}
+
+input[type='number'],
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid #353c46;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+.drop:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--text);
+  background: #262c34;
+  border: 1px solid #353c46;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+button:hover:not(:disabled) {
+  background: #2f3640;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+button.primary {
+  width: 100%;
+  padding: 10px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+button.primary:hover:not(:disabled) {
+  background: #f5b555;
+}
+
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+button.link:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0 0 14px;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.note em {
+  color: var(--text);
+  font-style: normal;
+}
+
+/* the one action stays in view at the bottom of the panel, however long the parts list */
+.actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 12px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.stale {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(240, 166, 58, 0.16);
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.stale[hidden],
+.actions button[hidden] {
+  display: none;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.status:empty {
+  display: none;
+}
+
+.progress > div {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.viewer {
+  position: relative;
+  min-height: 420px;
+}
+
+.viewer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.viewer-hint {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.viewer-hint[hidden] {
+  display: none;
+}
+
+footer {
+  padding: 10px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+  body {
+    height: auto;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .viewer {
+    min-height: 60vh;
+  }
+}

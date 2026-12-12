@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Convert STL and 3MF models to OBJ files for Visual Pinball X primitives, in your browser." />
+    <title>VPX OBJ Converter</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23c8ccd4'/><circle cx='12' cy='11' r='4' fill='white' opacity='.7'/></svg>" />
+  </head>
+  <body>
+    <header>
+      <h1>VPX OBJ Converter</h1>
+      <p>STL and 3MF models to OBJ primitives for Visual Pinball X, sized in VPX units.</p>
+    </header>
+
+    <main>
+      <aside>
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept=".stl,.3mf" hidden />
+          <strong>Drop an STL or 3MF here</strong>
+          <span>or click to choose one</span>
+        </label>
+        <section id="result-section" hidden>
+          <h2>Result <span id="result-stale" class="stale" hidden>out of date</span></h2>
+          <dl id="summary"></dl>
+          <p class="note">
+            In VPX, add a Primitive and use <em>Import Mesh</em>, with <em>Convert coordinate system</em> on.
+            Set its Size to 1 on all three axes: the OBJ is already in VPX units.
+          </p>
+        </section>
+
+        <section id="parts-section" hidden>
+          <h2>Parts <span id="file-name" class="muted"></span></h2>
+          <div id="parts-tools" class="parts-tools">
+            <button type="button" id="parts-all" class="link">All</button>
+            <button type="button" id="parts-none" class="link">None</button>
+          </div>
+          <input id="parts-filter" class="parts-filter" type="search" placeholder="Filter parts by name" aria-label="Filter parts by name" />
+          <ul id="parts"></ul>
+          <p id="parts-empty" class="parts-empty" hidden>No parts match.</p>
+          <small class="hint">Point at a part to find it in the view. Click a part in the view to choose it or leave it out.</small>
+        </section>
+
+        <section id="settings-section" hidden>
+          <h2>Settings</h2>
+          <label class="field">
+            <span>Triangles, at most</span>
+            <input id="triangles" type="number" min="0" step="1000" value="30000" />
+            <small>0 keeps them all. VPX slows down or crashes on very detailed meshes.</small>
+          </label>
+          <div class="field">
+            <span>Size</span>
+            <div class="row">
+              <select id="size-mode">
+                <option value="scale">Scale ×</option>
+                <option value="width">Width, VPU</option>
+                <option value="depth">Depth, VPU</option>
+                <option value="height">Height, VPU</option>
+              </select>
+              <input id="size-value" type="number" min="0" step="any" value="1" />
+            </div>
+            <small>Scale 1 is the printed size. A pinball is 50 VPU across.</small>
+          </div>
+          <div class="field">
+            <span>Turn, degrees</span>
+            <div class="row">
+              <button type="button" class="turn" data-turn="-90">↻ 90</button>
+              <input id="turn" type="number" step="any" value="0" />
+              <button type="button" class="turn" data-turn="90">↺ 90</button>
+            </div>
+            <small>Counter-clockwise seen from above. The preview starts where the player stands.</small>
+          </div>
+        </section>
+
+
+        <div class="actions">
+          <p id="status" class="status" role="status"></p>
+          <div id="progress" class="progress" hidden><div></div></div>
+          <button type="button" id="action" class="primary" hidden>Convert</button>
+        </div>
+      </aside>
+
+      <div id="viewer" class="viewer">
+        <p id="viewer-hint" class="viewer-hint">Your model shows up here. Drag to orbit, right-drag to pan, scroll to zoom.</p>
+      </div>
+    </main>
+
+    <footer>
+      Everything runs in your browser: models aren't uploaded anywhere.
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
